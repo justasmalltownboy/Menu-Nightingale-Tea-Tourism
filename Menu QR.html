@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nightingale Tea Tourism — Estate Dining Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+    }
+
+    /* Warm tea-garden parchment background with subtle botanical tea-leaf watermark */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1C2620;
+      line-height: 1.6;
+      background-color: #F4EFE2;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(27, 67, 46, 0.08), transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232D5A3F' stroke-width='1' stroke-opacity='0.09'%3E%3Cpath d='M30 85 C30 55, 55 35, 80 30 C75 55, 55 80, 30 85 Z'/%3E%3Cpath d='M30 85 L72 38'/%3E%3Cpath d='M48 66 L58 68 M55 57 L66 58 M42 74 L51 77'/%3E%3Cpath d='M85 95 C72 82, 72 68, 82 58 C92 68, 92 82, 85 95 Z'/%3E%3Cpath d='M85 95 L83 62'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Top Estate Header */
+    .header {
+      background: linear-gradient(180deg, #153324 0%, #204733 100%);
+      color: #FAF6EC;
+      text-align: center;
+      padding: 28px 18px 26px;
+      border-bottom: 4px solid #C29342;
+      box-shadow: 0 4px 16px rgba(20, 44, 31, 0.18);
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .brand-logo-img {
+      max-height: 84px;
+      width: auto;
+      border-radius: 10px;
+      background: #FAF6EC;
+      padding: 6px 12px;
+    }
+
+    .unit-name {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #DFC99B;
+      margin-bottom: 5px;
+    }
+
+    .estate-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .estate-tagline {
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #EAD8B3;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* Quick Category Jump Bar */
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 246, 236, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #DCD2BC;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1B3E2B;
+      background: #EAE2CF;
+      border: 1px solid #D5C8AC;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .quick-nav a:hover,
+    .quick-nav a:active {
+      background: #1B3E2B;
+      color: #FAF6EC;
+      border-color: #1B3E2B;
+    }
+
+    /* Main Content Container */
+    .menu-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    /* Menu Section Card */
+    .section-card {
+      background: rgba(255, 253, 248, 0.96);
+      border: 1px solid #DDD2BC;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(34, 54, 41, 0.06);
+    }
+
+    .section-head {
+      border-bottom: 2px solid #E8DFC8;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #193B29;
+      line-height: 1.2;
+    }
+
+    .section-time {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #9C6E23;
+      margin-top: 3px;
+    }
+
+    /* Set Meals Styling */
+    .set-item {
+      padding: 14px 0;
+      border-bottom: 1px dashed #DFD5BE;
+    }
+
+    .set-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .set-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #19241E;
+    }
+
+    .item-price {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #193B29;
+      background: #EEF3EB;
+      border: 1px solid #CFE0C9;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .item-desc {
+      font-size: 0.94rem;
+      color: #3E4A43;
+      line-height: 1.6;
+    }
+
+    /* Clean À La Carte Rows */
+    .dish-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #EFE8D8;
+    }
+
+    .dish-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .dish-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1C2620;
+    }
+
+    .dish-note {
+      font-size: 0.84rem;
+      color: #637068;
+      margin-top: 1px;
+    }
+
+    .dish-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #193B29;
+      white-space: nowrap;
+    }
+
+    /* Rotating Specials */
+    .specials-group {
+      margin-bottom: 14px;
+    }
+
+    .specials-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .specials-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #193B29;
+      margin-bottom: 3px;
+    }
+
+    .specials-text {
+      font-size: 0.93rem;
+      color: #3E4A43;
+    }
+
+    /* Footer Timings & Hospitality Note */
+    .footer-card {
+      background: #1B3E2B;
+      color: #FAF6EC;
+      border-radius: 16px;
+      padding: 20px 18px;
+      border-top: 4px solid #C29342;
+      margin-bottom: 20px;
+    }
+
+    .footer-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #EAD8B3;
+      margin-bottom: 10px;
+    }
+
+    .timings-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .timings-list li {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(234, 216, 179, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .timings-list strong {
+      display: block;
+      color: #EAD8B3;
+      font-size: 0.88rem;
+    }
+
+    .staff-note {
+      font-size: 0.88rem;
+      color: #E7E1D3;
+      line-height: 1.6;
+      border-top: 1px solid rgba(234, 216, 179, 0.25);
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+
+    .package-note {
+      font-size: 0.82rem;
+      color: #DFC99B;
+      margin-top: 10px;
+    }
+
+    /* Amazon CEEPL Tea Store Card at End */
+    .store-card {
+      background: linear-gradient(145deg, #FFFDF7 0%, #F7EEDB 100%);
+      border: 2px solid #C29342;
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(156, 110, 35, 0.12);
+    }
+
+    .store-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7D5514;
+      background: #EFE0BF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .store-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #193B29;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .store-desc {
+      font-size: 0.9rem;
+      color: #3E4A43;
+      max-width: 500px;
+      margin: 0 auto 16px;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #193B29;
+      color: #FAF6EC;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 2px solid #C29342;
+      box-shadow: 0 4px 12px rgba(25, 59, 41, 0.22);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .store-btn:hover,
+    .store-btn:active {
+      background: #24523A;
+      transform: translateY(-1px);
+    }
+
+    .store-url-caption {
+      display: block;
+      margin-top: 9px;
+      font-size: 0.78rem;
+      color: #6E6554;
+    }
+
+    @media (max-width: 520px) {
+      .estate-title {
+        font-size: 2rem;
+      }
+      .timings-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER & COMPANY LOGO ==================== -->
+  <header class="header">
+    <div class="logo-wrap">
+      <!--
+        OPTIONAL: To use your exact PNG/JPG logo file from the PDF, save it as "logo.png"
+        in the same folder as this HTML file, delete the <svg> block below, and uncomment this line:
+        <img src="logo.png" alt="Nightingale Tea Tourism Logo" class="brand-logo-img" />
+      -->
+      <svg width="86" height="86" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nightingale Tea Tourism Crest">
+        <circle cx="50" cy="50" r="46" fill="#122B1E" stroke="#C29342" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#DFC99B" stroke-width="0.9" stroke-dasharray="2 2"/>
+        <!-- Tea Leaves -->
+        <path d="M50 76 C33 70, 24 55, 28 38 C42 42, 50 56, 50 76 Z" fill="#2D6344" stroke="#DFC99B" stroke-width="1.3"/>
+        <path d="M50 76 C67 70, 76 55, 72 38 C58 42, 50 56, 50 76 Z" fill="#367551" stroke="#DFC99B" stroke-width="1.3"/>
+        <path d="M50 76 L50 28" stroke="#DFC99B" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- Central Tea Bud / Nightingale Wing Emblem -->
+        <path d="M50 22 C43 32, 43 43, 50 50 C57 43, 57 32, 50 22 Z" fill="#C29342"/>
+        <text x="50" y="88" text-anchor="middle" fill="#EAD8B3" font-family="Georgia, serif" font-size="8.5" font-weight="bold" letter-spacing="1.6">CEEPL</text>
+      </svg>
+    </div>
+
+    <div class="unit-name">A unit of Civil Engineers Enterprises Pvt. Ltd</div>
+    <h1 class="estate-title">Nightingale Tea Tourism</h1>
+    <div class="estate-tagline">Estate Dining &amp; Culinary Experiences</div>
+  </header>
+
+  <!-- ==================== QUICK JUMP LINKS ==================== -->
+  <nav class="quick-nav" aria-label="Menu sections">
+    <a href="#breakfast">Breakfast</a>
+    <a href="#lunch">Lunch Thalis</a>
+    <a href="#dinner">Dinner Sets</a>
+    <a href="#bbq">BBQ &amp; Local</a>
+    <a href="#evening-tea">Evening Tea</a>
+    <a href="#beverages">Tea &amp; Water</a>
+    <a href="#mains">À La Carte Mains</a>
+    <a href="#biryani">Rice &amp; Biryani</a>
+    <a href="#specials">Garden Specials</a>
+    <a href="#tea-store">Buy Estate Tea</a>
+  </nav>
+
+  <main class="menu-wrap">
+
+    <!-- ==================== 1. BREAKFAST SETS ==================== -->
+    <section class="section-card" id="breakfast">
+      <div class="section-head">
+        <h2 class="section-title">Morning Harvest: Breakfast Sets</h2>
+        <div class="section-time">Served daily from 7:30 AM – 10:00 AM</div>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Set I: The Planter's Continental</h3>
+          <span class="item-price">₹450/pax | ₹700 (for two)</span>
+        </div>
+        <p class="item-desc">Fresh seasonal fruit platter, warm bread basket with butter and estate preserves, eggs cooked to order (boiled, omelette, or fried), herb-sautéed vegetables (potatoes, beans, carrots), and freshly brewed estate tea or coffee.</p>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Set II: North Indian Estate Classic</h3>
+          <span class="item-price">₹500/pax | ₹750 (for two)</span>
+        </div>
+        <p class="item-desc">Seasonal fresh fruits, Aloo Paratha served with cooling yogurt (or Poori with spiced potato subzi), eggs cooked to order, and freshly brewed estate tea or coffee.</p>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Set III: The Bungalow Sweet &amp; Savory</h3>
+          <span class="item-price">₹500/pax | ₹750 (for two)</span>
+        </div>
+        <p class="item-desc">Seasonal fresh fruits, pancakes or crisp waffles paired with creamy scrambled eggs, sautéed potatoes, and freshly brewed estate tea or coffee.</p>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Set IV: South Indian Morning</h3>
+          <span class="item-price">₹500/pax | ₹750 (for two)</span>
+        </div>
+        <p class="item-desc">Seasonal fresh fruits, crisp Plain or Masala Dosa (or steamed Idli) served with aromatic sambar and fresh coconut chutney, and freshly brewed estate tea or coffee.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LUNCH THALIS ==================== -->
+    <section class="section-card" id="lunch">
+      <div class="section-head">
+        <h2 class="section-title">Midday Breeze: Traditional Lunch Thalis</h2>
+        <div class="section-time">Served daily from 12:30 PM – 2:00 PM</div>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Lunch Set I: Homestyle Garden Meal</h3>
+          <span class="item-price">₹850/pax | ₹1,500 (for two)</span>
+        </div>
+        <p class="item-desc">Steamed rice or fresh roti, comforting Moong or Masoor dal topped with crispy Jhuri Aloo Bhaja, seasonal vegetable preparation, choice of homestyle fish or egg curry, and dessert of the day.</p>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Lunch Set II: The Heritage Kasha</h3>
+          <span class="item-price">₹950/pax | ₹1,500 (for two)</span>
+        </div>
+        <p class="item-desc">Steamed rice or fresh roti, Moong or Masoor dal with seasonal mixed vegetables, rich slow-cooked Chicken Kasha (Vegetarian option: Chanar Dalna or paneer delicacy), crisp green salad, papad, and dessert.</p>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Lunch Set III: Royal Bengali Feast *</h3>
+          <span class="item-price">₹1,000/pax | ₹1,800 (for two)</span>
+        </div>
+        <p class="item-desc">Steamed rice or fresh roti, Moong or Masoor dal, seasonal vegetable specialty, traditional Bengali-style Mutton Curry, crisp green salad, papad, and dessert.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DINNER SETS ==================== -->
+    <section class="section-card" id="dinner">
+      <div class="section-head">
+        <h2 class="section-title">Starlight Dining: Evening Dinner Sets</h2>
+        <div class="section-time">Served daily from 7:30 PM – 9:30 PM</div>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Dinner Set I: Classic Bungalow Roast</h3>
+          <span class="item-price">₹950/pax | ₹1,500 (for two)</span>
+        </div>
+        <p class="item-desc">Warm soup of the day, herb-roasted or grilled chicken (Vegetarian option: roasted and grilled vegetables with paneer), steamed rice, lightly seasoned boiled vegetables, and dessert (fruit custard or soufflé).</p>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Dinner Set II: Garden Grill</h3>
+          <span class="item-price">₹800/pax | ₹1,200 (for two)</span>
+        </div>
+        <p class="item-desc">Warm soup of the day, delicately grilled fish (Vegetarian option: spiced roasted cauliflower), sautéed seasonal vegetables, steamed rice or roti, and dessert (fruit custard or soufflé).</p>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Dinner Set III: North Indian &amp; Bengali Comfort</h3>
+          <span class="item-price">₹950/pax | ₹1,500 (for two)</span>
+        </div>
+        <p class="item-desc">Slow-cooked Chicken Kasha (Vegetarian option: Matar Paneer), spiced Kadhai vegetables, steamed rice or roti, fresh green salad, and traditional Indian sweets.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BBQ & LOCAL SPECIALTIES ==================== -->
+    <section class="section-card" id="bbq">
+      <div class="section-head">
+        <h2 class="section-title">Signature Experience &amp; Local Specialties</h2>
+        <div class="section-time">Pre-order requested</div>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Signature Experience: Open-Air Barbecue</h3>
+          <span class="item-price">₹3,000 (party of 2)</span>
+        </div>
+        <p class="item-desc">Enjoy a delightful evening under the stars with our open-air barbecue, featuring a selection of freshly grilled delicacies in the serene surroundings of the tea garden.</p>
+      </div>
+
+      <div class="set-item">
+        <div class="set-header">
+          <h3 class="item-title">Local Specialties *</h3>
+          <span class="item-price">Market Price</span>
+        </div>
+        <p class="item-desc">Local Fish, Pork, Country Chicken can be arranged and charged at garden on market price. Pre-order before check-in requested.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 5. EVENING TEA & APPETIZERS ==================== -->
+    <section class="section-card" id="evening-tea">
+      <div class="section-head">
+        <h2 class="section-title">À La Carte: Evening Tea &amp; Appetizers</h2>
+        <div class="section-time">Served daily from 4:30 PM – 6:00 PM</div>
+      </div>
+
+      <div class="dish-row">
+        <div><div class="dish-name">Chicken Pakora</div><div class="dish-note">8 pcs</div></div>
+        <div class="dish-price">₹250</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Vegetable Pakora</div><div class="dish-note">8 pcs</div></div>
+        <div class="dish-price">₹200</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Paneer Pakora</div><div class="dish-note">8 pcs</div></div>
+        <div class="dish-price">₹200</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Crispy French Fries</div><div class="dish-note">1 plate</div></div>
+        <div class="dish-price">₹100</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Dahi Vada</div><div class="dish-note">2 pcs</div></div>
+        <div class="dish-price">₹200</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Roasted Masala Peanut</div><div class="dish-note">1 plate</div></div>
+        <div class="dish-price">₹100</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Grilled Chicken Sandwich</div><div class="dish-note">2 pcs</div></div>
+        <div class="dish-price">₹250</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Grilled Veg Sandwich</div><div class="dish-note">2 pcs</div></div>
+        <div class="dish-price">₹200</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Fish Fry</div><div class="dish-note">1 pc</div></div>
+        <div class="dish-price">₹250</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Cheese Toast</div><div class="dish-note">2 pcs</div></div>
+        <div class="dish-price">₹150</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Vegetable Cutlet</div><div class="dish-note">1 pc</div></div>
+        <div class="dish-price">₹200</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Chicken Cutlet</div><div class="dish-note">1 pc</div></div>
+        <div class="dish-price">₹250</div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. BEVERAGES (TEA, COFFEE & WATER) ==================== -->
+    <section class="section-card" id="beverages">
+      <div class="section-head">
+        <h2 class="section-title">Beverages &amp; Refreshments</h2>
+        <div class="section-time">Available during dining &amp; tea hours</div>
+      </div>
+
+      <div class="dish-row">
+        <div><div class="dish-name">Tea / Coffee</div><div class="dish-note">1 cup</div></div>
+        <div class="dish-price">₹30</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Packaged Water (1 Ltrs)</div><div class="dish-note">1 bottle</div></div>
+        <div class="dish-price">₹30</div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. À LA CARTE: MAIN COURSE & SIDES ==================== -->
+    <section class="section-card" id="mains">
+      <div class="section-head">
+        <h2 class="section-title">À La Carte: Main Course &amp; Sides</h2>
+        <div class="section-time">Served during Lunch (12:30 PM – 2:00 PM) &amp; Dinner (7:30 PM – 9:30 PM)</div>
+      </div>
+
+      <div class="dish-row">
+        <div><div class="dish-name">Mutton Kasha</div><div class="dish-note">4 pcs</div></div>
+        <div class="dish-price">₹450</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Chilli Chicken</div><div class="dish-note">6 pcs</div></div>
+        <div class="dish-price">₹300</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Malai Kofta</div><div class="dish-note">2 pcs</div></div>
+        <div class="dish-price">₹250</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Paneer Hyderabadi</div><div class="dish-note">1 bowl</div></div>
+        <div class="dish-price">₹250</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Chilli Paneer</div><div class="dish-note">10 pcs</div></div>
+        <div class="dish-price">₹250</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Vegetable Hakka Noodles</div><div class="dish-note">1 plate</div></div>
+        <div class="dish-price">₹200</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Vegetable Fried Rice</div><div class="dish-note">1 plate</div></div>
+        <div class="dish-price">₹200</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Green Salad</div><div class="dish-note">1 plate</div></div>
+        <div class="dish-price">₹70</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Steamed Rice</div><div class="dish-note">1 plate</div></div>
+        <div class="dish-price">₹100</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Plain Roti</div><div class="dish-note">2 pcs</div></div>
+        <div class="dish-price">₹10</div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. SPECIAL RICE & BIRYANI ==================== -->
+    <section class="section-card" id="biryani">
+      <div class="section-head">
+        <h2 class="section-title">Special Rice &amp; Biryani Preparations</h2>
+        <div class="section-time">Advance notice of 24 hours required for Mutton Biryani</div>
+      </div>
+
+      <div class="dish-row">
+        <div><div class="dish-name">Mutton Biryani *</div><div class="dish-note">24-hour advance notice</div></div>
+        <div class="dish-price">₹450</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Chicken Biryani *</div><div class="dish-note">1 portion</div></div>
+        <div class="dish-price">₹350</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Vegetable Biryani *</div><div class="dish-note">1 portion</div></div>
+        <div class="dish-price">₹300</div>
+      </div>
+      <div class="dish-row">
+        <div><div class="dish-name">Peas Pulao</div><div class="dish-note">1 portion</div></div>
+        <div class="dish-price">₹300</div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. CHEF'S ROTATING GARDEN SPECIALTIES ==================== -->
+    <section class="section-card" id="specials">
+      <div class="section-head">
+        <h2 class="section-title">Chef's Rotating Garden Specialties</h2>
+        <div class="section-time">Ask our garden cook for the day's fresh preparations (subject to availability)</div>
+      </div>
+
+      <div class="specials-group">
+        <div class="specials-label">Seasonal Garden Vegetables</div>
+        <div class="specials-text">Doi Potol, Echor (Jackfruit), Chochori, Lauki, Jhinge Posto, Doi Begun, and Begun Bharta (dinner).</div>
+      </div>
+
+      <div class="specials-group">
+        <div class="specials-label">Vegetarian Mains</div>
+        <div class="specials-text">Dal Makhani, Green Moong Dal, Palak Paneer, and Paneer Butter Masala.</div>
+      </div>
+
+      <div class="specials-group">
+        <div class="specials-label">Bungalow Desserts</div>
+        <div class="specials-text">Soufflé, Crème Caramel, Ice Cream, Apple Crumble, and Fresh Fruit Salad.</div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER & TIMINGS ==================== -->
+    <footer class="footer-card">
+      <div class="footer-title">Meal Timings</div>
+      <ul class="timings-list">
+        <li><strong>Breakfast</strong>7:30 AM – 9:30 AM</li>
+        <li><strong>Lunch</strong>12:30 PM – 2:00 PM</li>
+        <li><strong>Dinner</strong>7:30 PM – 9:30 PM</li>
+      </ul>
+
+      <p class="package-note">* Items not part of paid packages. Pre-order requested.</p>
+
+      <p class="staff-note">
+        Our service team is made up of our wonderful garden staff, who are delighted to host you. Because many of them walk home after work, we kindly ask that you respect our meal timings so they can depart safely at the end of their shift.
+      </p>
+    </footer>
+
+    <!-- ==================== AMAZON CEEPL TEA STORE LINK ==================== -->
+    <section class="store-card" id="tea-store" aria-label="CEEPL Tea Store on Amazon">
+      <span class="store-badge">Official Estate Store</span>
+      <h2 class="store-title">Take the Aroma of Our Tea Gardens Home</h2>
+      <p class="store-desc">
+        Order authentic estate teas directly from the <strong>CEEPL Tea Store</strong> on Amazon and enjoy our garden harvest at home.
+      </p>
+      <a class="store-btn" href="https://tinyurl.com/NightingaleTea" target="_blank" rel="noopener noreferrer">
+        Buy on Amazon — CEEPL Tea Store &#8599;
+      </a>
+      <span class="store-url-caption">https://tinyurl.com/NightingaleTea</span>
+    </section>
+
+  </main>
+
+</body>
+</html>
